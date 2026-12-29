@@ -18,6 +18,6 @@ def basic_features(df: pd.DataFrame) -> pd.DataFrame:
         "log_amount": np.log1p(df["amount"]),
         "category": df["category"],
         "hour": df["ts"].dt.hour,
-        "day_of_week": df["ts"].dt.dayofweek,
+        "day_of_week": df["ts"].dt.day_of_week,
         "distance_km": distance_km(df["lat"], df["long"], df["merch_lat"], df["merch_long"]),
     }, index=df.index)
