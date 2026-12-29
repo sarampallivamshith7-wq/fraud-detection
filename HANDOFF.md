@@ -16,12 +16,12 @@ Resume-level, end-to-end fraud detection system. First of 3 ML projects (next: d
 
 ## Current phase
 
-Phase 1 (not started).
+Phase 2 (not started).
 
 ## Progress
 
 * \[x] 0 Setup
-* \[ ] 1 Exploration and split
+* \[X] 1 Exploration and split
 * \[ ] 2 Features
 * \[ ] 3 Models
 * \[ ] 4 Calibration, threshold, SHAP, final test
@@ -32,6 +32,7 @@ Phase 1 (not started).
 ## Working
 
 PostgreSQL starts with Docker Compose; connection test and lint pass.
+Time split (tested) and exploration; findings in notebooks/findings.md.
 
 ## Broken or unfinished
 
@@ -48,14 +49,14 @@ PowerShell, from the project folder:
 
 ```
 py -3.12 -m venv .venv
-.venv\\Scripts\\python -m pip install -r requirements.txt
+.venv\\\\Scripts\\\\python -m pip install -r requirements.txt
 copy .env.example .env      # then edit .env
 docker compose up -d --wait
-.venv\\Scripts\\python -m pytest -v
-.venv\\Scripts\\python -m ruff check .
+.venv\\\\Scripts\\\\python -m pytest -v
+.venv\\\\Scripts\\\\python -m ruff check .
 ```
 
 ## Next step
 
-Phase 1: check the date ranges of fraudTrain.csv and fraudTest.csv..
+Phase 2: feature code in src/features/, with tests proving no future data is used.
 
