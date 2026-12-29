@@ -16,13 +16,13 @@ Resume-level, end-to-end fraud detection system. First of 3 ML projects (next: d
 
 ## Current phase
 
-Phase 2 (not started).
+Phase 3 (not started).
 
 ## Progress
 
 * \[x] 0 Setup
 * \[X] 1 Exploration and split
-* \[ ] 2 Features
+* \[X] 2 Features
 * \[ ] 3 Models
 * \[ ] 4 Calibration, threshold, SHAP, final test
 * \[ ] 5 Database and API
@@ -33,6 +33,8 @@ Phase 2 (not started).
 
 PostgreSQL starts with Docker Compose; connection test and lint pass.
 Time split (tested) and exploration; findings in notebooks/findings.md.
+
+Feature code in src/features/ (15 features), tested against future data.
 
 ## Broken or unfinished
 
@@ -58,5 +60,5 @@ docker compose up -d --wait
 
 ## Next step
 
-Phase 2: feature code in src/features/, with tests proving no future data is used.
+hase 3: Logistic Regression baseline, then Random Forest and XGBoost.
 
