@@ -17,3 +17,20 @@ def history_features(df: pd.DataFrame) -> pd.DataFrame:
             columns[f"spend_{window}"] = past.sum().fillna(0).to_numpy()
         parts.append(pd.DataFrame(columns, index=card.index))
     return pd.concat(parts).loc[df.index]
+
+
+
+
+
+def previous_features(df: pd.DataFrame) -> pd.DataFrame:
+    """Compare each transaction with all earlier ones on the same card."""
+    ordered = df.sort_values(["card_hash", "ts"], kind="stable")
+    by_card = ordered.groupby("card_hash")
+    past_count = by_card.cumcount()
+    past_total = by_card["amount"].cumsum() - ordered["amount"]
+    past_average = past_total / past_count.where(past_count > 0)
+    return pd.DataFrame({
+        "amount_to_average": ordered["amount"] / past_average,
+        "minutes_since_previous": by_card["ts"].diff().dt.total_seconds() / 60,
+        "new_merchant": (~ordered.duplicated(["card_hash", "merchant"])).astype(int),
+    }, index=ordered.index).loc[df.index]
