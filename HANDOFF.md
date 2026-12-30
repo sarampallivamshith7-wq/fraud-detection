@@ -16,7 +16,7 @@ Resume-level, end-to-end fraud detection system. First of 3 ML projects (next: d
 
 ## Current phase
 
-Phase 3 (not started).
+Phase 3 (in progress).
 
 ## Progress
 
@@ -51,14 +51,16 @@ PowerShell, from the project folder:
 
 ```
 py -3.12 -m venv .venv
-.venv\\\\Scripts\\\\python -m pip install -r requirements.txt
+.venv\\\\\\\\Scripts\\\\\\\\python -m pip install -r requirements.txt
 copy .env.example .env      # then edit .env
 docker compose up -d --wait
-.venv\\\\Scripts\\\\python -m pytest -v
-.venv\\\\Scripts\\\\python -m ruff check .
+.venv\\\\\\\\Scripts\\\\\\\\python -m pytest -v
+.venv\\\\\\\\Scripts\\\\\\\\python -m ruff check .
 ```
+
+Model comparison: fit Jan-Sep 2019, validate Oct-Dec 2019.
 
 ## Next step
 
-hase 3: Logistic Regression baseline, then Random Forest and XGBoost.
+Random Forest, then XGBoost. Baseline LR: PR-AUC 0.595, recall 0.754, precision 0.279 at 1% FPR.
 
