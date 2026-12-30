@@ -16,14 +16,14 @@ Resume-level, end-to-end fraud detection system. First of 3 ML projects (next: d
 
 ## Current phase
 
-Phase 3 (in progress).
+Phase 4 (not started).
 
 ## Progress
 
 * \[x] 0 Setup
 * \[X] 1 Exploration and split
 * \[X] 2 Features
-* \[ ] 3 Models
+* \[X] 3 Models
 * \[ ] 4 Calibration, threshold, SHAP, final test
 * \[ ] 5 Database and API
 * \[ ] 6 Replay and dashboard
@@ -35,6 +35,8 @@ PostgreSQL starts with Docker Compose; connection test and lint pass.
 Time split (tested) and exploration; findings in notebooks/findings.md.
 
 Feature code in src/features/ (15 features), tested against future data.
+
+Model experiments; table in notebooks/model\_comparison.md.
 
 ## Broken or unfinished
 
@@ -58,9 +60,9 @@ docker compose up -d --wait
 .venv\\\\\\\\Scripts\\\\\\\\python -m ruff check .
 ```
 
-Model comparison: fit Jan-Sep 2019, validate Oct-Dec 2019.
+Decisions so far: add - Chosen model: XGBoost with class weights; no Isolation Forest.
 
 ## Next step
 
-Random Forest, then XGBoost. Baseline LR: PR-AUC 0.595, recall 0.754, precision 0.279 at 1% FPR.
+Phase 4: calibrate, choose threshold by cost, SHAP, final test on fraudTest, save versioned model.
 
