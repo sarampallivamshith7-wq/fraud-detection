@@ -1,4 +1,6 @@
+import json
 import os
+from pathlib import Path
 
 import httpx
 import streamlit as st
@@ -6,6 +8,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 API_URL = os.getenv("API_URL", "http://127.0.0.1:8000/api/v1")
+REPORT = Path(__file__).with_name("report.json")
 
 
 def api(method: str, path: str, **kwargs):
@@ -76,5 +79,31 @@ def investigator():
         st.rerun()
 
 
-PAGES = {"Investigator": investigator, "Live feed": live_feed}
+def performance():
+    st.title("Model performance")
+    st.caption("Synthetic data. The review cost is an assumption.")
+    if not REPORT.exists():
+        st.info("Run: python -m scripts.make_report")
+        st.stop()
+    report = json.loads(REPORT.read_text())
+
+    st.subheader("Final test (fraudTest)")
+    for column, (name, value) in zip(st.columns(3), report["test"].items(), strict=True):
+        column.metric(name, f"{value:.3f}")
+
+    st.subheader("Calibration: predicted against actual")
+    st.line_chart(report["calibration"], x="predicted", y=["actual", "predicted"])
+    st.dataframe(report["calibration"], width="stretch")
+
+    st.subheader(f"Threshold trade-off (in use: {report['threshold']:.3f})")
+    st.dataframe(report["trade_off"], width="stretch")
+
+    st.subheader("Response time of the live API")
+    stats = api("GET", "/stats")
+    average, p95 = st.columns(2)
+    average.metric("Average", f"{stats['latency_ms_average'] or 0:.0f} ms")
+    p95.metric("95th percentile", f"{stats['latency_ms_p95'] or 0:.0f} ms")
+
+
+PAGES = {"Investigator": investigator, "Live feed": live_feed, "Performance": performance}
 PAGES[st.sidebar.radio("Page", list(PAGES))]()

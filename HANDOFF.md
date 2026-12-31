@@ -22,7 +22,7 @@ Decisions so far: add - Sigmoid calibration; threshold 0.013 (assumed $5 review 
 
 ## Current phase
 
-Phase 6 (not started).
+Phase 7 (not started).
 
 ## Progress
 
@@ -32,7 +32,7 @@ Phase 6 (not started).
 * \[X] 3 Models
 * \[X] 4 Calibration, threshold, SHAP, final test
 * \[X] 5 Database and API
-* \[ ] 6 Replay and dashboard
+* \[X] 6 Replay and dashboard
 * \[ ] 7 Docker, CI, deployment, README
 
 ## Working
@@ -47,6 +47,8 @@ Model experiments; table in notebooks/model\_comparison.md.
 Saved model models/v1; SHAP explanations in src/explain.py; results in notebooks/final\_results.md.
 
 Database, history loader, scoring and alert API; offline and API features match.
+
+Replay script; dashboard with investigator, live feed and performance pages.
 
 ## Broken or unfinished
 
@@ -74,5 +76,5 @@ docker compose up -d --wait
 
 ## Next step
 
-Phase 6: replay script and Streamlit dashboard, including a calibration curve.
+Phase 7: Docker for API and dashboard, CI, README, demo video.
 
