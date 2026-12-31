@@ -28,3 +28,15 @@ Recall and precision are measured at a 1% false-positive rate.
 
 Chosen: XGBoost with class weights. Isolation Forest was not kept.
 
+
+
+\## Hyperparameter tuning
+
+
+
+Random search: 20 trials, including the current settings. Best PR-AUC 0.9712 against 0.9669.
+
+The gain (0.004) was below the 0.005 margin set beforehand, so the settings were not changed.
+
+All trials: tuning\_results.csv.
+
