@@ -1,0 +1,40 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    # throwaway values for a throwaway database; no real secrets
+    env:
+      POSTGRES_USER: ci
+      POSTGRES_PASSWORD: ci-only
+      POSTGRES_DB: ci
+      POSTGRES_PORT: "5432"
+      API_KEY: ci-only
+      CARD_HASH_SECRET: ci-only
+    services:
+      db:
+        image: postgres:17
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci-only
+          POSTGRES_DB: ci
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U ci"
+          --health-interval 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: ruff check .
+      - run: alembic upgrade head
+      - run: python -m pytest -q
