@@ -1,4 +1,5 @@
 from datetime import UTC, datetime
+from typing import Literal
 
 from pydantic import BaseModel, Field, SecretStr, field_validator
 
@@ -28,3 +29,8 @@ class ScoreOut(BaseModel):
     decision: str
     reasons: list[dict]
     model_version: str
+
+
+class AlertReview(BaseModel):
+    status: Literal["confirmed", "false_alarm"]
+    note: str | None = Field(default=None, max_length=500)

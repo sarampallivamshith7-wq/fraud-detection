@@ -88,3 +88,24 @@ def test_missing_model_gives_503(client):
     response = client.post("/api/v1/transactions/score", json=REQUEST)
 
     assert response.status_code == 503
+
+
+def test_investigator_can_review_an_alert(client):
+    client.post("/api/v1/transactions/score", json=REQUEST)
+    open_alerts = client.get("/api/v1/alerts?limit=200").json()
+    alert = next(a for a in open_alerts if a["trans_id"] == "test-api-1")
+    url = f"/api/v1/alerts/{alert['id']}"
+
+    detail = client.get(url).json()
+    reviewed = client.patch(url, json={"status": "confirmed", "note": "test"})
+
+    assert "card_hash" not in detail
+    assert detail["history"] == []
+    assert reviewed.json()["status"] == "confirmed"
+    assert client.get(url).json()["reviewed_at"] is not None
+
+
+def test_unknown_alert_and_status(client):
+    assert client.get("/api/v1/alerts/999999999").status_code == 404
+    assert client.patch("/api/v1/alerts/1", json={"status": "open"}).status_code == 422
+    assert client.get("/api/v1/stats").status_code == 200

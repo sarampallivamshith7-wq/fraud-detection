@@ -8,7 +8,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import create_engine
 
 from api.db import database_url
-from api.routes import transactions
+from api.routes import alerts, transactions
 from src.model_store import load_model
 
 logger = logging.getLogger(__name__)
@@ -27,6 +27,7 @@ app = FastAPI(title="Fraud Detection API", lifespan=lifespan)
 app.state.engine = create_engine(database_url(), hide_parameters=True)
 app.state.model = app.state.info = None
 app.include_router(transactions.router)
+app.include_router(alerts.router)
 
 
 @app.exception_handler(RequestValidationError)
