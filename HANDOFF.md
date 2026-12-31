@@ -14,9 +14,15 @@ Resume-level, end-to-end fraud detection system. First of 3 ML projects (next: d
 * Local Windows; database on port 5433.
 * Split by time; features use past transactions only; SMOTE on training data only.
 
+Decisions so far: add - Chosen model: XGBoost with class weights; no Isolation Forest.
+
+Decisions so far: add - Sigmoid calibration; threshold 0.013 (assumed $5 review cost).
+
+* 
+
 ## Current phase
 
-Phase 4 (not started).
+Phase 5 (not started).
 
 ## Progress
 
@@ -24,7 +30,7 @@ Phase 4 (not started).
 * \[X] 1 Exploration and split
 * \[X] 2 Features
 * \[X] 3 Models
-* \[ ] 4 Calibration, threshold, SHAP, final test
+* \[X] 4 Calibration, threshold, SHAP, final test
 * \[ ] 5 Database and API
 * \[ ] 6 Replay and dashboard
 * \[ ] 7 Docker, CI, deployment, README
@@ -37,6 +43,8 @@ Time split (tested) and exploration; findings in notebooks/findings.md.
 Feature code in src/features/ (15 features), tested against future data.
 
 Model experiments; table in notebooks/model\_comparison.md.
+
+Saved model models/v1; SHAP explanations in src/explain.py; results in notebooks/final\_results.md.
 
 ## Broken or unfinished
 
@@ -53,16 +61,16 @@ PowerShell, from the project folder:
 
 ```
 py -3.12 -m venv .venv
-.venv\\\\\\\\Scripts\\\\\\\\python -m pip install -r requirements.txt
+.venv\\\\\\\\\\\\\\\\Scripts\\\\\\\\\\\\\\\\python -m pip install -r requirements.txt
 copy .env.example .env      # then edit .env
 docker compose up -d --wait
-.venv\\\\\\\\Scripts\\\\\\\\python -m pytest -v
-.venv\\\\\\\\Scripts\\\\\\\\python -m ruff check .
+.venv\\\\\\\\\\\\\\\\Scripts\\\\\\\\\\\\\\\\python -m pytest -v
+.venv\\\\\\\\\\\\\\\\Scripts\\\\\\\\\\\\\\\\python -m ruff check .
 ```
 
-Decisions so far: add - Chosen model: XGBoost with class weights; no Isolation Forest.
+
 
 ## Next step
 
-Phase 4: calibrate, choose threshold by cost, SHAP, final test on fraudTest, save versioned model.
+Phase 5: API, database tables and migrations.
 
