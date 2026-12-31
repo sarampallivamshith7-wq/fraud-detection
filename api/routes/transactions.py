@@ -1,9 +1,11 @@
 import os
 import secrets
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.security import APIKeyHeader
+from sqlalchemy import select
 
+from api.db import Prediction, Transaction
 from api.schemas import ScoreOut, TransactionIn
 from api.scoring import score
 
@@ -29,3 +31,16 @@ def score_transaction(body: TransactionIn, request: Request):
             return score(connection, data, state.model, state.info)
     except ValueError as error:
         raise HTTPException(409, str(error)) from None
+
+
+@router.get("/transactions/recent")
+def recent(request: Request, limit: int = Query(20, ge=1, le=100)):
+    query = (
+        select(Transaction.ts, Transaction.amount, Transaction.category,
+               Prediction.probability, Prediction.decision)
+        .join(Prediction, Prediction.trans_id == Transaction.trans_id)
+        .order_by(Prediction.id.desc())
+        .limit(limit)
+    )
+    with request.app.state.engine.connect() as connection:
+        return [dict(row) for row in connection.execute(query).mappings()]

@@ -109,3 +109,12 @@ def test_unknown_alert_and_status(client):
     assert client.get("/api/v1/alerts/999999999").status_code == 404
     assert client.patch("/api/v1/alerts/1", json={"status": "open"}).status_code == 422
     assert client.get("/api/v1/stats").status_code == 200
+
+
+def test_recent_lists_the_latest_score(client):
+    client.post("/api/v1/transactions/score", json=REQUEST)
+
+    latest = client.get("/api/v1/transactions/recent?limit=1").json()[0]
+
+    assert latest["amount"] == REQUEST["amount"]
+    assert latest["decision"] == "review"

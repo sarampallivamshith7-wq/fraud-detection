@@ -14,7 +14,9 @@ def test_investigator_page_shows_alert_and_confirms_it(monkeypatch):
     def fake_request(method, url, **kwargs):
         if method == "PATCH":
             sent.append(kwargs["json"])
-        body = [ALERT] if url.endswith("/alerts") else ALERT
+        body = [ALERT] if url.endswith(("/alerts", "/recent")) else ALERT
+        if url.endswith("/stats"):
+            body = {"scored": 1000, "alerts": 3, "alert_rate": 0.003}
         return httpx.Response(200, json=body, request=httpx.Request(method, url))
 
     monkeypatch.setattr(httpx, "request", fake_request)
@@ -27,3 +29,8 @@ def test_investigator_page_shows_alert_and_confirms_it(monkeypatch):
     page.button[0].click().run()
 
     assert sent == [{"status": "confirmed", "note": None}]
+
+    page.sidebar.radio[0].set_value("Live feed").run()
+
+    assert not page.exception
+    assert page.metric[0].value == "1,000"

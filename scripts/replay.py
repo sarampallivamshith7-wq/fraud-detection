@@ -26,6 +26,7 @@ def to_request(row: pd.Series) -> dict:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=200, help="how many payments to send")
+    parser.add_argument("--start", type=int, default=0, help="payments to skip first")
     parser.add_argument("--delay", type=float, default=0.2, help="seconds between payments")
     args = parser.parse_args()
     load_dotenv()
@@ -34,6 +35,7 @@ if __name__ == "__main__":
         DATA_DIR / "fraudTest.csv",
         usecols=["trans_num", "cc_num", "trans_date_trans_time", "amt", "is_fraud", *FIELDS],
         parse_dates=["trans_date_trans_time"],
+        skiprows=range(1, args.start + 1),  # row 0 holds the column names
         nrows=args.limit,  # the file is already in time order
     )
     flagged = caught = 0
